@@ -2,6 +2,7 @@ import express, { type Request, type Response, type NextFunction } from "express
 import { randomBytes } from "node:crypto";
 import client from "prom-client";
 import { pool } from "./db.js";
+import { isValidUrl } from "./validate.js";
 
 const BASE_URL = process.env.BASE_URL ?? "http://localhost:3000";
 
@@ -33,16 +34,6 @@ app.use((req: Request, res: Response, next: NextFunction) => {
   });
   next();
 });
-
-function isValidUrl(value: unknown): value is string {
-  if (typeof value !== "string" || value.length > 2048) return false;
-  try {
-    const u = new URL(value);
-    return u.protocol === "http:" || u.protocol === "https:";
-  } catch {
-    return false;
-  }
-}
 
 // ---- routes (fixed paths before /:code) ----
 app.get("/healthz", async (_req, res) => {

@@ -3,7 +3,7 @@ import { randomBytes } from "node:crypto";
 import client from "prom-client";
 import { pool } from "./db.js";
 
-const BASE_URL = process.env.BASE_URL ?? "http://localhost:3000"\;
+const BASE_URL = process.env.BASE_URL ?? "http://localhost:3000";
 
 // ---- metrics ----
 client.collectDefaultMetrics();
@@ -38,7 +38,7 @@ function isValidUrl(value: unknown): value is string {
   if (typeof value !== "string" || value.length > 2048) return false;
   try {
     const u = new URL(value);
-    return u.protocol === "http:" || u.protocol === "https:"\;
+    return u.protocol === "http:" || u.protocol === "https:";
   } catch {
     return false;
   }
